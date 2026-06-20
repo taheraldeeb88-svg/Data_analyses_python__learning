@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المشروع الكامل: تحليل أداء الطلاب بالذكاء الاصطناعي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>قائمة المشروع</h2>
+        <a href="#overview" class="active"><i class="fa-solid fa-gauge"></i> نظرة عامة</a>
+        <a href="#dataset"><i class="fa-solid fa-table"></i> ملف البيانات الكامل</a>
+        <a href="#python-code"><i class="fa-solid fa-code"></i> كود بايثون الشامل</a>
+        <a href="#correlation"><i class="fa-solid fa-chart-line"></i> اختبار النموزج بالذكاء الاصطناعي </a>
+        <a href="#ml-results"><i class="fa-solid fa-brain"></i> نتائج الذكاء الاصطناعي</a>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1>مشروع تحليل التنبؤ بأداء الطلاب الكامل</h1>
+            <p>مشروع  شامل  يدمج الداتا، لدراسة  لفة بايثون لعدد من الكلاب من مختلف الدول مع الاخذ فى الاعتبار العديد من الاقسام الاخرى  </p>
+        </header>
+
+        <div id="overview" class="section-card">
+            <h2><i class="fa-solid fa-circle-info"></i> وصف وهدف المشروع</h2>
+            <p>هدف هذا المشروع هو دراسة السلوكيات التعليمية لـ 3000 طالب يدرسون لغة بايثون، وبناء نموذج ذكاء اصطناعي (Random Forest) قادر على التنبؤ بنجاح أو رسوب الطالب في الاختبار النهائي بناءً على سلوكه الأسبوعي بدقة عالية وبدون أي تسريب للبيانات.</p>
+        </div>
+
+        <div id="dataset" class="section-card">
+            <h2><i class="fa-solid fa-table"></i> 1. ملف البيانات الكامل المعالج (Full Structured Dataset)</h2>
+            <div class="info-box">
+                <strong>حالة البيانات:</strong> تم معالجة وتعبئة كافة البيانات الناقصة (Missing Data) برمجياً عبر تعويض القيم الفارغة بالمتوسطات الحسابية لضمان سلامة مصفوفة الارتباط.
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <<!DOCTYPE html>
+
+</head>
+<body>
+
+<div class="container">
+    <div class="title-section">
+        <h1>Dataset Spreadsheet: python_learning</h1>
+        <span class="meta-info">Shape: (3000 Rows &times; 15 Columns)  dtype: object</span>
+    
+    </div>
+            <hr>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>student_id <br><span class="code-type">int64</span></th>
+                    <th>age <br><span class="code-type">int64</span></th>
+                    <th>country <br><span class="code-type">str</span></th>
+                    <th>prior_programming_experience <br><span class="code-type">str</span></th>
+                    <th>weeks_in_course <br><span class="code-type">int64</span></th>
+                    <th>hours_spent_learning_per_week <br><span class="code-type">float64</span></th>
+                    <th>practice_problems_solved <br><span class="code-type">int64</span></th>
+                    <th>projects_completed <br><span class="code-type">int64</span></th>
+                    <th>tutorial_videos_watched <br><span class="code-type">int64</span></th>
+                    <th>uses_kaggle <br><span class="code-type">int64</span></th>
+                    <th>participates_in_discussion_forums <br><span class="code-type">int64</span></th>
+                    <th>debugging_sessions_per_week <br><span class="code-type">int64</span></th>
+                    <th>self_reported_confidence_python <br><span class="code-type">int64</span></th>
+                    <th>final_exam_score <br><span class="code-type">float64</span></th>
+                    <th>passed_exam <br><span class="code-type">int64</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>STU_001</strong></td><td>24</td><td>Morocco</td><td>None</td><td>10</td><td>3.6</td><td>20</td><td>1</td><td>36</td><td>0</td><td>1</td><td>5</td><td>2</td><td>31.1</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_002</strong></td><td>32</td><td>Morocco</td><td>Beginner</td><td>11</td><td>7.2</td><td>43</td><td>2</td><td>23</td><td>1</td><td>0</td><td>4</td><td>2</td><td>53.3</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_003</strong></td><td>28</td><td>Tunisia</td><td>Advanced</td><td>11</td><td>12.7</td><td>115</td><td>9</td><td>30</td><td>1</td><td>1</td><td>1</td><td>4</td><td>85.6</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_004</strong></td><td>25</td><td>UAE</td><td>Intermediate</td><td>8</td><td>8.9</td><td>80</td><td>3</td><td>31</td><td>0</td><td>0</td><td>3</td><td>4</td><td>61.4</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_005</strong></td><td>31</td><td>Tunisia</td><td>Intermediate</td><td>4</td><td>8.5</td><td>54</td><td>4</td><td>27</td><td>0</td><td>0</td><td>0</td><td>4</td><td>58.9</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_006</strong></td><td>20</td><td>Tunisia</td><td>Beginner</td><td>5</td><td>5.1</td><td>28</td><td>1</td><td>23</td><td>0</td><td>0</td><td>4</td><td>3</td><td>41.2</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_007</strong></td><td>19</td><td>Egypt</td><td>None</td><td>10</td><td>3.8</td><td>13</td><td>1</td><td>44</td><td>0</td><td>1</td><td>0</td><td>2</td><td>32.5</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_008</strong></td><td>29</td><td>Jordan</td><td>Advanced</td><td>7</td><td>11.0</td><td>104</td><td>9</td><td>27</td><td>0</td><td>0</td><td>5</td><td>5</td><td>81.9</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_009</strong></td><td>33</td><td>Egypt</td><td>Intermediate</td><td>4</td><td>9.5</td><td>54</td><td>3</td><td>34</td><td>1</td><td>1</td><td>2</td><td>4</td><td>60.7</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_010</strong></td><td>26</td><td>Egypt</td><td>Beginner</td><td>6</td><td>8.0</td><td>47</td><td>3</td><td>19</td><td>1</td><td>0</td><td>4</td><td>2</td><td>54.0</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_011</strong></td><td>29</td><td>Egypt</td><td>Advanced</td><td>5</td><td>14.1</td><td>125</td><td>7</td><td>44</td><td>1</td><td>1</td><td>5</td><td>5</td><td>92.4</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_012</strong></td><td>33</td><td>Egypt</td><td>Advanced</td><td>4</td><td>13.8</td><td>145</td><td>8</td><td>25</td><td>0</td><td>1</td><td>0</td><td>4</td><td>94.6</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_013</strong></td><td>20</td><td>Morocco</td><td>None</td><td>5</td><td>5.4</td><td>12</td><td>0</td><td>18</td><td>1</td><td>0</td><td>0</td><td>2</td><td>24.3</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_014</strong></td><td>27</td><td>KSA</td><td>Advanced</td><td>5</td><td>11.3</td><td>121</td><td>8</td><td>38</td><td>1</td><td>0</td><td>0</td><td>4</td><td>83.5</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_015</strong></td><td>21</td><td>Morocco</td><td>None</td><td>11</td><td>3.4</td><td>20</td><td>1</td><td>40</td><td>0</td><td>1</td><td>2</td><td>2</td><td>29.3</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_016</strong></td><td>34</td><td>Morocco</td><td>Beginner</td><td>6</td><td>6.7</td><td>44</td><td>1</td><td>25</td><td>0</td><td>0</td><td>1</td><td>3</td><td>45.8</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_017</strong></td><td>25</td><td>Jordan</td><td>Intermediate</td><td>4</td><td>9.1</td><td>78</td><td>3</td><td>35</td><td>1</td><td>0</td><td>0</td><td>3</td><td>57.6</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_018</strong></td><td>23</td><td>Tunisia</td><td>Intermediate</td><td>10</td><td>10.3</td><td>57</td><td>5</td><td>22</td><td>1</td><td>0</td><td>2</td><td>4</td><td>67.1</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_019</strong></td><td>31</td><td>UAE</td><td>Intermediate</td><td>5</td><td>11.7</td><td>91</td><td>4</td><td>13</td><td>1</td><td>0</td><td>4</td><td>3</td><td>68.9</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_020</strong></td><td>23</td><td>KSA</td><td>Intermediate</td><td>11</td><td>10.9</td><td>55</td><td>4</td><td>29</td><td>1</td><td>1</td><td>0</td><td>3</td><td>63.1</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_021</strong></td><td>29</td><td>UAE</td><td>Beginner</td><td>5</td><td>6.9</td><td>25</td><td>2</td><td>25</td><td>0</td><td>0</td><td>4</td><td>2</td><td>41.2</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_022</strong></td><td>23</td><td>Jordan</td><td>None</td><td>7</td><td>6.3</td><td>18</td><td>0</td><td>19</td><td>1</td><td>0</td><td>5</td><td>2</td><td>29.2</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_023</strong></td><td>25</td><td>Egypt</td><td>Beginner</td><td>6</td><td>8.9</td><td>41</td><td>2</td><td>31</td><td>1</td><td>1</td><td>2</td><td>2</td><td>54.5</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_024</strong></td><td>18</td><td>UAE</td><td>Beginner</td><td>11</td><td>5.1</td><td>49</td><td>2</td><td>14</td><td>1</td><td>1</td><td>5</td><td>3</td><td>51.6</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_025</strong></td><td>27</td><td>Jordan</td><td>Intermediate</td><td>4</td><td>8.9</td><td>86</td><td>3</td><td>26</td><td>0</td><td>0</td><td>1</td><td>4</td><td>63.1</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_026</strong></td><td>26</td><td>Tunisia</td><td>Advanced</td><td>11</td><td>11.4</td><td>102</td><td>8</td><td>30</td><td>1</td><td>0</td><td>3</td><td>5</td><td>85.0</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_027</strong></td><td>21</td><td>KSA</td><td>Advanced</td><td>8</td><td>10.8</td><td>129</td><td>5</td><td>38</td><td>0</td><td>1</td><td>1</td><td>4</td><td>82.6</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_028</strong></td><td>25</td><td>Egypt</td><td>Advanced</td><td>8</td><td>12.5</td><td>84</td><td>5</td><td>13</td><td>1</td><td>1</td><td>2</td><td>4</td><td>73.0</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_029</strong></td><td>33</td><td>Morocco</td><td>None</td><td>11</td><td>3.5</td><td>20</td><td>1</td><td>21</td><td>0</td><td>0</td><td>1</td><td>2</td><td>24.3</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_030</strong></td><td>20</td><td>Jordan</td><td>Advanced</td><td>4</td><td>10.4</td><td>100</td><td>8</td><td>14</td><td>0</td><td>0</td><td>3</td><td>4</td><td>75.1</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_031</strong></td><td>21</td><td>Egypt</td><td>Advanced</td><td>9</td><td>11.9</td><td>108</td><td>8</td><td>43</td><td>1</td><td>0</td><td>3</td><td>4</td><td>83.7</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_032</strong></td><td>34</td><td>KSA</td><td>Intermediate</td><td>10</td><td>7.2</td><td>88</td><td>6</td><td>27</td><td>1</td><td>1</td><td>4</td><td>3</td><td>68.9</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_033</strong></td><td>28</td><td>Tunisia</td><td>Intermediate</td><td>6</td><td>7.4</td><td>59</td><td>6</td><td>18</td><td>1</td><td>1</td><td>0</td><td>4</td><td>62.5</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_034</strong></td><td>20</td><td>Jordan</td><td>Intermediate</td><td>9</td><td>11.4</td><td>75</td><td>3</td><td>18</td><td>1</td><td>0</td><td>1</td><td>3</td><td>62.1</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_035</strong></td><td>21</td><td>Egypt</td><td>None</td><td>9</td><td>2.0</td><td>9</td><td>1</td><td>33</td><td>0</td><td>1</td><td>5</td><td>1</td><td>11.4</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_036</strong></td><td>21</td><td>Jordan</td><td>Intermediate</td><td>7</td><td>7.8</td><td>54</td><td>3</td><td>37</td><td>1</td><td>1</td><td>2</td><td>3</td><td>51.3</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_037</strong></td><td>22</td><td>Jordan</td><td>None</td><td>11</td><td>3.1</td><td>9</td><td>1</td><td>16</td><td>0</td><td>0</td><td>2</td><td>2</td><td>19.6</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_038</strong></td><td>25</td><td>UAE</td><td>Advanced</td><td>5</td><td>11.8</td><td>118</td><td>9</td><td>44</td><td>1</td><td>1</td><td>1</td><td>5</td><td>87.7</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_039</strong></td><td>18</td><td>Morocco</td><td>Advanced</td><td>9</td><td>14.6</td><td>138</td><td>5</td><td>26</td><td>1</td><td>1</td><td>5</td><td>4</td><td>90.7</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_040</strong></td><td>19</td><td>Egypt</td><td>Beginner</td><td>6</td><td>8.8</td><td>21</td><td>1</td><td>37</td><td>0</td><td>1</td><td>3</td><td>2</td><td>41.3</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_041</strong></td><td>24</td><td>Egypt</td><td>Intermediate</td><td>9</td><td>7.0</td><td>87</td><td>3</td><td>26</td><td>0</td><td>1</td><td>1</td><td>4</td><td>60.6</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_042</strong></td><td>33</td><td>Tunisia</td><td>Intermediate</td><td>4</td><td>7.1</td><td>57</td><td>5</td><td>19</td><td>0</td><td>1</td><td>4</td><td>4</td><td>58.6</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_043</strong></td><td>19</td><td>Egypt</td><td>Advanced</td><td>5</td><td>14.5</td><td>143</td><td>7</td><td>40</td><td>1</td><td>0</td><td>3</td><td>5</td><td>92.7</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_044</strong></td><td>33</td><td>Tunisia</td><td>None</td><td>11</td><td>4.6</td><td>7</td><td>0</td><td>24</td><td>1</td><td>0</td><td>1</td><td>1</td><td>20.8</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_045</strong></td><td>24</td><td>Egypt</td><td>None</td><td>4</td><td>3.6</td><td>13</td><td>0</td><td>17</td><td>0</td><td>0</td><td>1</td><td>1</td><td>14.7</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_046</strong></td><td>26</td><td>Jordan</td><td>None</td><td>5</td><td>4.8</td><td>22</td><td>1</td><td>14</td><td>1</td><td>1</td><td>5</td><td>2</td><td>29.2</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_047</strong></td><td>25</td><td>Jordan</td><td>None</td><td>12</td><td>4.8</td><td>12</td><td>0</td><td>22</td><td>0</td><td>1</td><td>5</td><td>2</td><td>26.2</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_048</strong></td><td>28</td><td>Tunisia</td><td>Advanced</td><td>11</td><td>15.7</td><td>111</td><td>8</td><td>30</td><td>0</td><td>1</td><td>3</td><td>4</td><td>90.2</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_049</strong></td><td>34</td><td>Morocco</td><td>None</td><td>12</td><td>4.1</td><td>15</td><td>0</td><td>23</td><td>1</td><td>1</td><td>5</td><td>1</td><td>19.7</td><td><span class="badge badge-fail">0 (Failed)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>STU_050</strong></td><td>22</td><td>UAE</td><td>Advanced</td><td>10</td><td>13.8</td><td>126</td><td>6</td><td>33</td><td>1</td><td>0</td><td>0</td><td>5</td><td>85.4</td><td><span class="badge badge-pass">1 (Passed)</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+<div id="python-code" class="section-card" dir="rtl" style="text-align: right; padding: 20px;">
+    <div class="title-section1">
+        <h1>python-code: python_learning</h1>
+        <p style="margin-bottom: 15px; color: #ccc;"> 
+    <p>
+        استخدام لغة بايثون لتحليل البيانات وبناء نموذج ذكاء اصطناعي باستخدام مكتبات  python للتنبؤ بأداء الطلاب في الاختبار النهائي بناءً على سلوكياتهم التعليمية الأسبوعية.
+    </p>
+
+<h4>المكتبات المستخدمة</h4> 
+<ul>
+    <Li>pandas تحليل البيانات باستخدام مكتبة</Li>
+    <ul>
+      <li>قراءة ملفات الإكسيل والـ CSV</li>
+      <li>تنظيف البيانات وترتيبها</li>
+    </ul>
+    
+    <li>scikit-learn بناء نموذج ذكاء اصطناعي باستخدام مكتبة</li>
+    <ul>
+      <li>تقسيم البيانات (Train/Test Split)</li>
+      <li>خوارزمية KNeighborsClassifier</li>
+      <li>خوارزمية RandomForestClassifier</li>
+    </ul>
+    <li> numpy للعمليات الحسابية</li>
+    <ul>
+      <li>التعامل مع المصفوفات سريعة الأداء</li>
+    </ul>
+    </li>    matplotlib مكتبة الرسم البياني والاحصاء   <li>
+    <ul>
+      <li>رسم المخططات البيانية وتلوينها</li>
+      <li>حل مشكلة عرض النصوص العربية</li> 
+    </ul>
+</ul>
+    <BR>
+    <h4>الخطوات المتبعة</h4>
+<ul> 
+    <li>قراءة البيانات من ملف الإكسيل المسمى <code style="direction: ltr; display: inline-block;">python_learning_exam_performance.xlsx</code> وعرض أول خمسة صفوف لمعاينتها.</li>
+     <li>تنظيف البيانات
+    <ul>
+      <li>حذف القيم الناقصة والصفوف المكررة عبر الأوامر <code style="direction: ltr; display: inline-block;">dropna()</code> و <code style="direction: ltr; display: inline-block;">drop_duplicates()</code> للتأكد من جودة البيانات.</li>
+      <li>تنظيف النصوص وتوحيد حالة الأحرف (Lower Case) في عمود الخبرة البرمجية السابقة، وإلغاء القيم العشرية في عمود حالة النجاح <code style="direction: ltr; display: inline-block;">passed_exam</code> وتحويله إلى أرقام صحيحة.</li>
+      <li>تصفية البيانات لاستبعاد القيم الشاذة، والتركيز فقط على الفئات العمرية الممتدة بين 10 سنوات إلى 60 سنة.</li> 
+      <li>حل مشكلة عرض النصوص العربية على المحاور والعناوين باستخدام <code style="direction: ltr; display: inline-block;">arabic_reshaper</code> والمكتبة ثنائية الاتجاه لتظهر الكلمات بشكل صحيح ومنسق داخل الرسومات.</li>
+      
+     </ul>
+</ul>   
+<h4>تحليل البانات</h4>
+    <ul>
+      <li>حساب أعداد الطلاب الناجحين والراسبين بالتفصيل وتصنيفهم بناءً على مستويات خبرتهم السابقة (مبتدئ، متوسط، متقدم، أو بدون خبرة). <li>
+      <li> استخراج النتائج وتحليل أهم العوامل المؤثرة على النجاح</li>
+      <li>استخراج وعرض أهم 3 عوامل مؤثرة في نجاح الطلاب بناءً على النموذج، وجاءت النتيجة كالتالي: الخبرة البرمجية السابقة بنسبة 21.78%، تليها عدد ساعات الدراسة الأسبوعية بنسبة 17.44%، ثم عدد المشاريع المكتملة بنسبة 9.62%.</li>
+      <li>حساب نسبة الارتباط الإحصائي (Correlation) بين كافة العوامل وعمود النجاح لترتيب مدى تأثير كل متغير بشكل تنازلي.</li>
+      </ul>
+</div>
+
+<div id="correlation" class="section-card2" dir="rtl" style="text-align: right; padding: 20px;">
+
+
+
+ <h4> scikit-learn بناء وتدريب نموذج الذكاء الاصطناعي باستخدام مكتبة</h4>
+    <ul>
+      <li>تحويل الأعمدة النصية (مثل الدول ومستويات الخبرة) إلى قيم رقمية باستخدام أداة <code style="direction: ltr; display: inline-block;">LabelEncoder</code> لتجهيزها للنموذج.</li>
+      <li>تحديد المتغيرات المستقلة (الميزات) واستبعاد عمود معرف الطالب والدرجة النهائية، وتحديد عمود النجاح <code style="direction: ltr; display: inline-block;">passed_exam</code> كمتغير تابع ومستهدف للتوقع.</li>
+      <li>تقسيم البيانات إلى جزأين: 80% لتدريب النموذج و 20% لاختبار دقة التوقعات عبر دالة <code style="direction: ltr; display: inline-block;">train_test_split</code>.</li>
+      <li>بناء وتدريب نموذج "الغابة العشوائية" <code style="direction: ltr; display: inline-block;">RandomForestClassifier</code> المكون من 100 شجرة قرار وملاءمته مع بيانات التدريب.</li>
+    </ul>
+  </li>
+</div>
+
+<div id="ml-results" class="section-card3" dir="rtl" style="text-align: right; padding: 20px;">
+    <div class="title-section">
+
+
+
+     <h4> التوقع والتنباء للبيانات الجديدة (Predict & Probabilities)</h4>  
+    <ul>
+      <li>تطبيق النموذج على بيانات الطالب "طاهر" لتوقع حالته، حيث توقع النموذج نجاحه بنسبة أمان وثقة عالية بلغت 97.00%.</li>
+      <li>تطبيق النموذج على بيانات الطالب "أحمد" وتوقع رسوبه (Void) بناءً على المدخلات الخاصة به وحساب احتمالية نجاحه.</li>
+    </ul>
+    <div class="table-responsive">
+
+
+</div>
+
+</body>
+</html>

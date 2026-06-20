@@ -1,0 +1,100 @@
+:root {
+            --sidebar-width: 280px;
+            --sidebar-color: #0f172a;
+            --main-bg: #f8fafc;
+            --text-color: #334155;
+            --accent-color: #3b82f6;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            background-color: var(--main-bg);
+            color: var(--text-color);
+            display: flex;
+        }
+
+        /* ─── السايدبار في اليمين ─── */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-color);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            right: 0;
+            top: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .sidebar h2 { font-size: 1.2rem; margin-bottom: 20px; color: #94a3b8; }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            padding: 12px 15px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background-color: #1e293b;
+            color: white;
+        }
+
+        /* ─── المحتوى الرئيسي ─── */
+        .main-content {
+            margin-right: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            padding: 30px;
+        }
+
+        .section-card1 {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            font-size: small;
+        }
+
+        /* ─── تنسيق الجدول ─── */
+        .table-responsive {
+            overflow-x: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        table { width: 100%; border-collapse: collapse; text-align: right; }
+        th { background:rgba(130, 17, 100, 0.82); padding: 10px;border: 1px solid; font-size: 0.95rem; color: black;}
+        td { background :rgb(179, 236, 245); padding: 12px;border: 1px solid; font-size: 0.85rem;; }
+        
+        badge-pass { color: #10b981; foncode-type-weight: bold; }
+        badge-fail { color: #ef4444; font-weight: bold; }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 100%; height: auto; position: relative; }
+            .main-content { margin-right: 0; width: 100%; }
+        }
+        .code-type{
+            font-size: 10px;
+            color:rgb(15, 50, 50);
+        }
+        .section-card3 {
+                    background: white;
+                    padding: 25px;
+                    border:solid 1px;
+                    border-style:double ; padding-top: 5px; margin-top: 50px;
+                    
+                }
+         .section-card2{
+                    background: white;
+                    padding: 25px;
+                    border:solid 1px;
+                    border-style:double ; padding-top: 5px; margin-top: 50px;
+                    
+                }
